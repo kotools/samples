@@ -18,9 +18,6 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5.0.1
       - name: Setup Java
-        uses: actions/setup-java@v5.2.0
-        with:
-          distribution: temurin
-          java-version: 17
+        uses: ./.github/actions/setup-java
       - name: Generate and submit dependency graph
         uses: gradle/actions/dependency-submission@v4.3.1

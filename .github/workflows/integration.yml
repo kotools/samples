@@ -1,18 +1,6 @@
 name: Integration
 on:
-  pull_request:
-    branches: [ main ]
-    paths:
-      - '**.api'
-      - '**.kt'
-      - '**.kts'
-      - .github/workflows/integration.yml
-      - gradle/**
-      - gradle.properties
-      - gradlew
-      - gradlew.bat
   push:
-    branches: [ main ]
     paths:
       - '**.api'
       - '**.kt'
@@ -23,9 +11,6 @@ on:
       - gradlew
       - gradlew.bat
   workflow_dispatch:
-env:
-  JAVA_DISTRIBUTION: temurin
-  JAVA_VERSION: 17
 jobs:
   gradle-plugin:
     name: Gradle plugin
@@ -34,16 +19,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5.0.1
       - name: Setup Java
-        uses: actions/setup-java@v5.2.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v5.0.2
+        uses: ./.github/actions/setup-java
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5.0.2
+        uses: ./.github/actions/setup-gradle
       - name: Build ':plugin' project
-        run: ./gradlew :plugin:build
+        run: ./gradlew :plugin:build --no-daemon
   demonstration:
     name: Demonstration
     runs-on: ubuntu-latest
@@ -51,16 +31,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5.0.1
       - name: Setup Java
-        uses: actions/setup-java@v5.2.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v5.0.2
+        uses: ./.github/actions/setup-java
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5.0.2
+        uses: ./.github/actions/setup-gradle
       - name: Build ':demonstration' project
-        run: ./gradlew :demonstration:build
+        run: ./gradlew :demonstration:build --no-daemon
   old-gradle-plugin:
     name: Old Gradle plugin
     runs-on: ubuntu-latest
@@ -68,13 +43,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5.0.1
       - name: Setup Java
-        uses: actions/setup-java@v5.2.0
-        with:
-          distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
-      - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@v5.0.2
+        uses: ./.github/actions/setup-java
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v5.0.2
+        uses: ./.github/actions/setup-gradle
       - name: Check 'jvm' Gradle project
-        run: ./gradlew :jvm:check
+        run: ./gradlew :jvm:check --no-daemon
