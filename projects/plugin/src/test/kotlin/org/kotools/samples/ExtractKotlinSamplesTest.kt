@@ -105,6 +105,40 @@ class ExtractKotlinSamplesTest {
     }
 
     @Test
+    fun `extracts member function with embedded brackets`() {
+        // Given
+        val project: GradleProject = GradleProject.create()
+        project.sampleSource(
+            """
+                |class IntSample {
+                |    fun accumulation() {
+                |        var result = 0
+                |        repeat(times = 10) {
+                |            result++
+                |        }
+                |        check(result == 10)
+                |    }
+                |}
+            """.trimMargin()
+        )
+
+        // When
+        project.successfulBuild(this.taskPath)
+
+        // Then
+        project.assertExtractedSample(
+            path = "IntSample/accumulation.md",
+            expectedKotlin = """
+                |var result = 0
+                |repeat(times = 10) {
+                |    result++
+                |}
+                |check(result == 10)
+            """.trimMargin()
+        )
+    }
+
+    @Test
     fun `extracts member functions from multiple classes`() {
         // Given
         val project: GradleProject = GradleProject.create()

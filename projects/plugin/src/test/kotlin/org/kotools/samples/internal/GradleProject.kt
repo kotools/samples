@@ -3,6 +3,7 @@ package org.kotools.samples.internal
 import org.gradle.testkit.runner.BuildResult
 import org.gradle.testkit.runner.GradleRunner
 import org.gradle.testkit.runner.TaskOutcome
+import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlin.gradle.internal.ensureParentDirsCreated
 import java.io.File
 import java.nio.file.FileSystems
@@ -37,7 +38,7 @@ internal class GradleProject private constructor(private val project: File) {
         .also(File::ensureParentDirsCreated)
         .writeText(text)
 
-    fun sampleSource(text: String): Unit = this.project
+    fun sampleSource(@Language("kotlin") text: String): Unit = this.project
         .resolve("src/sample/kotlin/TemporarySample.kt")
         .also(File::ensureParentDirsCreated)
         .writeText(text)
@@ -65,7 +66,10 @@ internal class GradleProject private constructor(private val project: File) {
         return result
     }
 
-    fun assertExtractedSample(path: String, expectedKotlin: String) {
+    fun assertExtractedSample(
+        path: String,
+        @Language("kotlin") expectedKotlin: String
+    ) {
         val actual: String = this.project
             .resolve("build/kotools-samples/extracted/$path")
             .readText()

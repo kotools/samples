@@ -16,6 +16,12 @@ All notable changes to this project will be documented in this file.
 
 ## 🚧 Unreleased
 
+### 🐛 Fixed
+
+- Sample extraction from member function with embedded brackets. ([#51])
+
+[#51]: https://github.com/kotools/samples/issues/51
+
 ## 🔖 Releases
 
 | Version | Release date |
