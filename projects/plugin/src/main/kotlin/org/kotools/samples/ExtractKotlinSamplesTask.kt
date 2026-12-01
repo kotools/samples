@@ -90,7 +90,7 @@ private fun KlassDeclaration.toKotlinSampleOrNull(
         if (expressionRegex in text) text.substringAfter(" = ")
             .trimIndent()
         else text.substringAfter('{')
-            .substringBefore('}')
+            .substringBeforeLast('}')
             .trimIndent()
     val kotlinContent: String = rawContent.ifBlank {
         """TODO("Sample is not yet implemented.")"""
